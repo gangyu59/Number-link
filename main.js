@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const moveCounter = document.getElementById("move-counter");
     const message = document.getElementById("message");
     let gridSize, grid, lines, currentLine, startNode, moveCount, cellSize;
-    const colors = ["red", "blue", "green", "purple", "orange"];
+    const colors = ["#ff3366", "#33ccff", "#66ff99", "#cc33ff", "#ff9933", "#ffdd33"];
     let colorIndex = 0;
 
     const difficulties = {
@@ -36,6 +36,7 @@ document.addEventListener("DOMContentLoaded", function () {
         startNode = null;
         moveCount = 0;
         message.textContent = "";
+        message.className = "";
         moveCounter.textContent = "步数 = 0";
 
         // Populate grid with pairs
@@ -58,7 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (grid[row][col] !== null) {
             startNode = { row, col, value: grid[row][col] };
             currentLine = [{ row, col }];
-            colorIndex = (colorIndex + 1) % colors.length;
+            colorIndex = (startNode.value - 1) % colors.length;
         }
     }
 
@@ -110,11 +111,11 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             if (checkWinCondition(grid, lines, totalPairs) && allCellsCovered) {
-                message.textContent = "恭喜成功！";
-                message.style.color = "green";
+                message.textContent = "🎉 恭喜成功！";
+                message.className = "win";
             } else {
-                message.textContent = "失败了，再来一次，加油！";
-                message.style.color = "red";
+                message.textContent = "再来一次，加油！";
+                message.className = "lose";
             }
         }
     }
@@ -123,5 +124,5 @@ document.addEventListener("DOMContentLoaded", function () {
     canvas.addEventListener("touchmove", handleTouchMove);
     canvas.addEventListener("touchend", handleTouchEnd);
 
-    initializeGame(3); // Initialize with default difficulty
+    initializeGame(1); // Initialize with simplest difficulty
 });
